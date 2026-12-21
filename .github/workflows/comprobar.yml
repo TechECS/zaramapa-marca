@@ -1,0 +1,74 @@
+name: Comprobar
+
+# Validaciones de la marca antes de que llegue a nadie. Se ejecuta en cada PR y la llama sincronizar.yml antes de propagar.
+#   validar      paleta, contraste AA, temas, contrato con los demás repositorios, SVG/CSS/JS seguros y archivos generados al día
+#   consumidores aplica la marca del PR en una copia de cada repositorio y pasa sus propias comprobaciones, sin subir nada
+# Sin «schedule»: solo gasta minutos de Actions cuando hay un cambio.
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+    secrets:
+      MARCA_SYNC_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobar-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Paleta, contraste, contrato y seguridad
+        run: node --test sincronizar/*.test.mjs
+      - name: Los archivos generados están al día
+        # Solo se comparan los SVG: los PNG cambian de bytes con la versión de Cairo aunque se vean igual.
+        run: |
+          python3 -m venv /tmp/py && /tmp/py/bin/pip install -q -r herramientas/requirements.txt
+          for h in logo iconos guia_identidad; do /tmp/py/bin/python "herramientas/$h.py"; done
+          git diff --exit-code --stat -- '*.svg' || { echo "::error::Regenera con los scripts de herramientas/ y sube el resultado"; exit 1; }
+
+  consumidores:
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: ZaraMapa, rama: develop }
+          - { repo: zaramapa-servicios, rama: develop }
+          - { repo: zaramapa-estado, rama: main }
+    steps:
+      - name: Hay token para leer los demás repositorios
+        env:
+          TOKEN: ${{ secrets.MARCA_SYNC_TOKEN }}
+        run: test -n "$TOKEN" || { echo "::error::Falta el secreto MARCA_SYNC_TOKEN (README, «Puesta en marcha»)"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: marca
+          persist-credentials: false
+      # El token solo lo ve este paso: ni queda en el clon ni lo reciben los scripts del PR.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TechECS/${{ matrix.repo }}
+          ref: ${{ matrix.rama }}
+          token: ${{ secrets.MARCA_SYNC_TOKEN }}
+          path: consumidor
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Aplicar la marca y pasar sus comprobaciones
+        run: node marca/sincronizar/probar.mjs "${{ matrix.repo }}" consumidor

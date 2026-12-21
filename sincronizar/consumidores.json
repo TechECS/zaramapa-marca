@@ -1,0 +1,50 @@
+{
+  "ZaraMapa": {
+    "rama": "develop",
+    "fusionar": true,
+    "comprobar": ["node scripts/build-blog.mjs", "node scripts/ci/validar-sintaxis.mjs", "node --test 'scripts/**/*.test.mjs' 'workers/**/*.test.mjs'"],
+    "archivos": {
+      "brand/tokens.css": "public/assets/marca/tokens.css",
+      "brand/themes.css": "public/assets/marca/themes.css",
+      "brand/iconos.js": "public/assets/iconos.js",
+      "brand/fonts/": "public/assets/fonts/",
+      "brand/logo/favicon.svg": "public/favicon.svg",
+      "brand/logo/favicon-32.png": "public/favicon-32.png",
+      "brand/logo/favicon-pruebas.svg": "public/favicon-pruebas.svg",
+      "brand/logo/favicon-pruebas-32.png": "public/favicon-pruebas-32.png",
+      "brand/logo/favicon-180.png": "public/apple-touch-icon.png",
+      "brand/logo/favicon-192.png": "public/icon-192.png",
+      "brand/logo/favicon.png": "public/icon-512.png",
+      "brand/logo/zaramapa-logo-horizontal.png": "public/assets/marca/zaramapa-logo-horizontal.png",
+      "brand/logo/zaramapa-icono-naranja.png": "public/assets/marca/zaramapa-icono-naranja.png",
+      "brand/logo/zaramapa-icono-naranja.svg": "marca/logo/zaramapa-icono-naranja.svg",
+      "brand/logo/zaramapa-simbolo.svg": "marca/logo/zaramapa-simbolo.svg",
+      "brand/logo/zaramapa-logo-horizontal-sobre-marino.svg": "marca/logo/zaramapa-logo-horizontal-sobre-marino.svg",
+      "brand/logo/zaramapa-logo-vertical-sobre-marino.svg": "marca/logo/zaramapa-logo-vertical-sobre-marino.svg",
+      "brand/infografias/": "scripts/infografias/",
+      "sincronizar/copia.test.mjs": "scripts/marca/copia.test.mjs"
+    }
+  },
+  "zaramapa-servicios": {
+    "rama": "develop",
+    "fusionar": true,
+    "comprobar": ["npm ci --ignore-scripts", "npm test"],
+    "modulo": "workers/comun/marca.generada.js",
+    "archivos": {
+      "sincronizar/copia.test.mjs": "workers/comun/marca-copia.test.js"
+    }
+  },
+  "zaramapa-estado": {
+    "rama": "main",
+    "fusionar": false,
+    "comprobar": ["node --test scripts/reglas.test.mjs scripts/marca-copia.test.mjs workers/cron/index.test.mjs"],
+    "archivos": {
+      "brand/tokens.css": "site/marca/tokens.css",
+      "brand/themes.css": "site/marca/themes.css",
+      "brand/iconos.js": "site/marca/iconos.js",
+      "brand/logo/favicon.svg": "site/img/favicon.svg",
+      "brand/logo/zaramapa-logo-horizontal-blanco.svg": "site/img/logo.svg",
+      "sincronizar/copia.test.mjs": "scripts/marca-copia.test.mjs"
+    }
+  }
+}
