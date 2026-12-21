@@ -1,0 +1,83 @@
+name: Sincronizar
+
+# Al llegar un cambio de marca a main lo lleva a los demás repositorios (sincronizar/consumidores.json):
+#   1. repite todas las validaciones (comprobar.yml); si algo falla, no se propaga nada
+#   2. abre un PR en cada repositorio con los archivos que cambian
+#   3. fusiona solo los que van a «develop» (entorno de pruebas). Los que van a «main» esperan a TechECS
+# Nunca toca producción: ese paso sigue siendo de cada repositorio y con confirmación.
+on:
+  push:
+    branches: [main]
+    paths: ["brand/**", "sincronizar/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sincronizar
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/comprobar.yml
+    secrets:
+      MARCA_SYNC_TOKEN: ${{ secrets.MARCA_SYNC_TOKEN }}
+
+  propagar:
+    needs: comprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: ZaraMapa, rama: develop, fusionar: true }
+          - { repo: zaramapa-servicios, rama: develop, fusionar: true }
+          - { repo: zaramapa-estado, rama: main, fusionar: false }
+    env:
+      REPO: TechECS/${{ matrix.repo }}
+      BASE: ${{ matrix.rama }}
+      RAMA: chore/marca-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: marca
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TechECS/${{ matrix.repo }}
+          ref: ${{ matrix.rama }}
+          token: ${{ secrets.MARCA_SYNC_TOKEN }}
+          path: consumidor
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Copiar, confirmar y abrir el PR
+        id: pr
+        working-directory: consumidor
+        env:
+          GH_TOKEN: ${{ secrets.MARCA_SYNC_TOKEN }}
+        run: |
+          node ../marca/sincronizar/sincronizar.mjs "${{ matrix.repo }}" . > /tmp/rutas
+          while IFS= read -r f; do git add -A -- "$f" 2>/dev/null || true; done < /tmp/rutas
+          if git diff --cached --quiet; then echo "Sin cambios para ${REPO}."; exit 0; fi
+          # El commit lleva la autoría de quien hizo el cambio en la marca.
+          git config user.name "$(git -C ../marca log -1 --format=%an)"
+          git config user.email "$(git -C ../marca log -1 --format=%ae)"
+          git switch -c "$RAMA"
+          git commit -q -m "chore(marca): sincroniza la marca con zaramapa-marca@${GITHUB_SHA::7}"
+          git push -q --force origin "$RAMA"
+          printf 'Copia automática de TechECS/zaramapa-marca@%s. No se edita aquí: un cambio de marca se hace en ese repositorio.\n\nYa ha pasado las validaciones de la marca y las de este repositorio.\n' "$GITHUB_SHA" > /tmp/cuerpo
+          n=$(gh pr list -R "$REPO" --head "$RAMA" --state open --json number -q '.[0].number')
+          [ -n "$n" ] || n=$(gh pr create -R "$REPO" --base "$BASE" --head "$RAMA" --title "chore(marca): sincroniza la marca con zaramapa-marca@${GITHUB_SHA::7}" --body-file /tmp/cuerpo | grep -oE '[0-9]+$')
+          echo "numero=$n" >> "$GITHUB_OUTPUT"
+          echo "PR: https://github.com/${REPO}/pull/$n" >> "$GITHUB_STEP_SUMMARY"
+      - name: Fusionar en develop
+        # La condición sobre la rama es un segundo seguro: aunque se cambie la tabla, main no se fusiona solo.
+        if: steps.pr.outputs.numero != '' && matrix.fusionar && matrix.rama == 'develop'
+        env:
+          GH_TOKEN: ${{ secrets.MARCA_SYNC_TOKEN }}
+          PR: ${{ steps.pr.outputs.numero }}
+        run: gh pr merge "$PR" -R "$REPO" --squash
