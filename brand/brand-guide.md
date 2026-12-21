@@ -81,6 +81,8 @@ Hay dos tipos de estado y cada uno tiene su escala. No se mezclan.
 | **Disponibilidad** (mapa) | ¿Está abierto o funciona el servicio para el ciudadano? | Marino «abierto o disponible» | Amarillo «por confirmar» | Gris `#8A90A0` «cerrado o sin servicio» | Gris |
 | **Salud técnica** (monitor y backoffice) | ¿Funciona nuestra web o un proceso? | Azul cielo «normal» | Amarillo «contingencia, aviso» | Naranja «caída, error, bloqueo» | Marino al 14 % |
 
+**Excepción del monitor de estado** (TechECS, 22-12-2026): el panel público usa solo marino y blanco, y lo normal va en blanco. El color queda para lo que necesita atención: amarillo en contingencia o aviso, naranja en caída, error o bloqueo. El backoffice sigue con la escala de la tabla.
+
 Los fondos suaves de la guía (`#E4F2F9` bien, `#FDEBCB` atención, `#FADAD0` mal) son la versión clara de la escala de salud, para cajas de aviso. El estado nunca se da solo con color: lleva texto o icono.
 
 ## 5. Iconos y su color
@@ -114,7 +116,7 @@ Para no confundir dónde estás, cada entorno tiene un favicon y un tema. El log
 | Web de pruebas | zgz.techecs.eu (y su espejo) | `dev` | Amarillo con símbolo marino (`favicon-pruebas.svg`) | Marino, con franja y etiqueta «Pruebas» amarillas | Amarillo | Naranja oscuro | Amarillo |
 | Web previa | previa.mapa-zaragoza.pages.dev (con Access) | `dev` | Amarillo, como pruebas | Como pruebas | Amarillo | Naranja oscuro | Amarillo |
 | Backoffice | admin.zaramapa.es | `admin` | Naranja con símbolo marino (`favicon-admin.svg`) | Naranja, con el logo en marino como el favicon | Marino | Marino | Naranja |
-| Monitor de estado | techecs.github.io/zaramapa-estado | `prod` | Marino (como producción) | Fondo marino en todo el panel | Naranja | No tiene | Marino |
+| Monitor de estado | techecs.github.io/zaramapa-estado | `prod` | Marino (como producción) | Fondo marino en todo el panel, logo en blanco | Ninguno: color solo en avisos y fallos | No tiene | Marino |
 
 El espejo de pruebas lleva además la etiqueta «Espejo de contingencia · pruebas». La web previa incluye borradores y programados: solo para revisar. El backoffice conserva la etiqueta amarilla «Producción» en la cabecera.
 
