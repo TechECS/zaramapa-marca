@@ -34,6 +34,7 @@ Qué se copia y a dónde: `sincronizar/consumidores.json`. Cada repositorio guar
 |---|---|
 | Paleta oficial, y los mismos valores en `tokens.css`, `iconos.js` y `marca.py` | Que un color cambie en un sitio y no en otro |
 | Valores del tema `prod` fijados | Que cambie el aspecto de la web pública sin querer |
+| Colores, letra y banda de infografías y vídeos fijados | Que las piezas nuevas se diferencien de las publicadas |
 | Contraste AA en cada tema y en las combinaciones de la guía | Textos que no se leen |
 | Los tres temas existen, están completos y se distinguen | Confundir pruebas o backoffice con producción |
 | Contrato (`sincronizar/contrato.json`) | Quitar o renombrar una variable, un icono o un archivo que otro repositorio usa |

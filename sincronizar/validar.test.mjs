@@ -54,6 +54,16 @@ test("prod: el aspecto de la web pública no cambia por accidente", () => {
   assert.doesNotMatch(sinComentarios(leer("brand/themes.css")).replace(/\[data-env="dev"\]::(before|after)/g, ""), /::(before|after)/);
 });
 
+test("infografías y vídeos nuevos: mismos colores y letra que los ya publicados", () => {
+  // Cambiarlos necesita la confirmación de TechECS; entonces se actualiza también esta lista.
+  const py = leer("brand/infografias/marca.py");
+  assert.match(py, /^NARANJA, MARINO, AMARILLO, CREMA, CIELO = "#E05A36", "#1D233D", "#F7C06D", "#FCF7F2", "#8ECAE6"$/m);
+  assert.match(py, /^NARANJA_OSCURO = "#B8431F"/m);
+  assert.match(py, /^GRIS = "#5B6270"/m);
+  assert.match(py, /^BANDA = 72$/m);
+  for (const f of ["BricolageGrotesque_48pt-Bold.ttf", "BricolageGrotesque_48pt-ExtraBold.ttf", "Inter_24pt-Regular.ttf", "Inter_24pt-Medium.ttf", "Inter_24pt-SemiBold.ttf", "Inter_24pt-Bold.ttf"]) assert.ok(py.includes(f), f);
+});
+
 test("contraste AA (4,5:1) en cada tema y en las combinaciones de la guía", () => {
   const pares = [["marino", "crema"], ["naranja-oscuro", "crema"], ["naranja-oscuro", "blanco"], ["gris-texto", "crema"], ["marino", "amarillo"], ["marino", "cielo"], ["marino", "fondo-bien"], ["marino", "fondo-atencion"], ["marino", "fondo-mal"]].map(([a, b]) => [`${a}/${b}`, color(a), color(b)]);
   for (const [env, t] of Object.entries(TEMAS)) {

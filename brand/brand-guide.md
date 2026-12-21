@@ -17,7 +17,8 @@ Complementan la guía visual (`brand/zaramapa-identidad.png`, generada con `herr
 2. Si no existe, adapta el uso (otro tono de la guía, un patrón, un grosor, una etiqueta) antes que añadir algo nuevo.
 3. Solo si nada de lo anterior sirve, se añade, y siempre **primero a la guía** (`guia_identidad.py` y `tokens.css`), con su función escrita, en un PR de este repositorio. Nunca se añade un color dentro del PR de una capa, una infografía o una página.
 4. Una pieza ya publicada (infografía, vídeo, voz) **no se regenera** para aplicar una norma nueva. Las normas valen para lo que se haga a partir de ahora; lo anterior se corrige solo si hay que regenerarlo por otro motivo.
-5. Los cambios de marca se hacen desde una sola rama a la vez (`CLAUDE.md`) y las decisiones abiertas del README no se cambian sin preguntar.
+5. **Las infografías y los vídeos nuevos se generan con los recursos de este repositorio y mantienen el aspecto de los ya publicados** (TechECS, 21-12-2026). Las infografías usan `infografias/marca.py`; los vídeos, `tokens.css`, `fonts/` y `logo/`. ZaraMapa los recibe sincronizados. Sus colores, letra y banda de marca están fijados en las validaciones: cambiarlos necesita confirmación.
+6. Los cambios de marca se hacen desde una sola rama a la vez (`CLAUDE.md`) y las decisiones abiertas del README no se cambian sin preguntar.
 
 ## 2. Colores: función de cada uno
 
