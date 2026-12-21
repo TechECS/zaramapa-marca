@@ -45,7 +45,7 @@ Qué se copia y a dónde: `sincronizar/consumidores.json`. Cada repositorio guar
 
 Las acciones de GitHub van fijadas a un commit, los workflows solo tienen permiso de lectura y el token de sincronización no llega a los scripts que ejecuta un PR.
 
-**Límite conocido:** en el plan gratuito de GitHub un repositorio privado no puede exigir que las validaciones pasen antes de fusionar. Una cruz roja avisa, pero no bloquea el botón. Por eso se repiten después de fusionar y antes de propagar.
+**Rama protegida:** `main` solo cambia con un PR y con las cuatro validaciones en verde («validar» y una por repositorio), también para quien administra. Sin pushes directos ni forzados. Se repiten después de fusionar y antes de propagar.
 
 ## Puesta en marcha
 Hace falta un secreto en este repositorio (Settings → Secrets and variables → Actions), `MARCA_SYNC_TOKEN`: un token de grano fino de GitHub con propietario TechECS, solo para `ZaraMapa`, `zaramapa-servicios` y `zaramapa-estado`, con **Contents** y **Pull requests** en lectura y escritura. Caduca como máximo al año: apunta la fecha. Sin él las validaciones de «consumidores» fallan y no se propaga nada.
