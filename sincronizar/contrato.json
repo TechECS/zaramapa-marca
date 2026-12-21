@@ -13,6 +13,8 @@
   "--zm-env-acento",
   "--zm-env-barra",
   "--zm-env-barra-texto",
+  "--zm-env-control",
+  "--zm-env-control-texto",
   "--zm-fondo-atencion",
   "--zm-fondo-bien",
   "--zm-fondo-mal",

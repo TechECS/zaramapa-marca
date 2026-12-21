@@ -207,7 +207,7 @@ txt(58, y5, "Entornos", M.BRICOLAGE_XB, 18, M.MARINO)
 txt(58, y5 + 18, 'Cada entorno se reconoce por su barra, además del favicon. Se activa con <html data-env="prod|dev|admin"> (brand-guide.md, 6).', M.INTER_R, 9.5, M.GRIS)
 ENT = [("prod", "Producción", M.MARINO, M.NARANJA, M.MARINO, M.NARANJA, "#C4421F", "Identidad oficial, sin marcas"),
        ("dev", "Pruebas y web previa", M.MARINO, M.AMARILLO, M.AMARILLO, M.MARINO, "#C4421F", "Franja, etiqueta y línea amarillas"),
-       ("admin", "Backoffice", M.GRIS, M.CIELO, M.NARANJA, M.CREMA, M.MARINO, "Barra gris, línea cielo, botón marino")]
+       ("admin", "Backoffice", M.NARANJA, M.MARINO, M.NARANJA, M.CREMA, M.MARINO, "Los colores de su favicon, con marino")]
 for j, (env, nom, barra, linea, f_bg, f_fg, boton, nota) in enumerate(ENT):
     ex, ey = 58 + j * 222, y5 + 34
     o.append(f'<rect x="{ex}" y="{ey}" width="208" height="84" fill="#FFFFFF" stroke="#EADFD3"/><rect x="{ex}" y="{ey}" width="208" height="38" fill="{barra}"/><rect x="{ex}" y="{ey + 38}" width="208" height="3" fill="{linea}"/>'

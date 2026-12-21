@@ -29,10 +29,10 @@ Complementan la guía visual (`brand/zaramapa-identidad.png`, generada con `herr
 | Marino `#1D233D` | Texto, fondos oscuros y lo «normal» o disponible | Texto, cabeceras, pie, iconos de transporte público y movilidad, estado «abierto o disponible» | Avisos o errores |
 | Amarillo `#F7C06D` | Atención y «por confirmar» | Avisos, contingencia, estado «por confirmar», etiqueta de especiales («Lo que no cabía»), entorno de pruebas, iconos de las capas de Explorar (apartado 5) | Errores o caídas (eso es naranja); texto amarillo sobre crema (no se lee) |
 | Crema `#FCF7F2` | Fondo de todo | Fondo de web, infografías y paneles | Texto |
-| Azul cielo `#8ECAE6` | Información, agua, clima, «todo bien» en estados técnicos y acento del backoffice | Iconos de servicios, salud, clima y agua (apartado 5), capas de agua y clima, estado «normal» o «funciona» del monitor y del backoffice | Texto (bajo contraste); como «abierto» en el mapa (eso es marino) |
+| Azul cielo `#8ECAE6` | Información, agua, clima y «todo bien» en estados técnicos | Iconos de servicios, salud, clima y agua (apartado 5), capas de agua y clima, estado «normal» o «funciona» del monitor y del backoffice | Texto (bajo contraste); como «abierto» en el mapa (eso es marino) |
 | Blanco `#FFFFFF` | Solo texto o icono sobre fondo oscuro o naranja oscuro, y superficies de tarjetas sobre crema | | Fondo general (es crema) |
 
-Los colores de apoyo de la guía (granate `#8E2F12`, cielo oscuro `#4C9CC0`, azul río `#3B7EA1`, gris texto `#5B6270` (también barra del backoffice, apartado 6), gris `#8A90A0`, arena `#F3ECE3`, línea `#EADFD3`) se usan solo para la función que tienen escrita en la guía y como categorías adicionales de una capa o un gráfico (plantilla 2.1).
+Los colores de apoyo de la guía (granate `#8E2F12`, cielo oscuro `#4C9CC0`, azul río `#3B7EA1`, gris texto `#5B6270`, gris `#8A90A0`, arena `#F3ECE3`, línea `#EADFD3`) se usan solo para la función que tienen escrita en la guía y como categorías adicionales de una capa o un gráfico (plantilla 2.1).
 Las transparencias del marino (`rgba(29,35,61,…)`) para líneas, sombras y fondos suaves no cuentan como color nuevo.
 
 ### 2.1 Capas y gráficos con categorías (plantilla)
@@ -64,9 +64,8 @@ La «Ciudad de los 15 minutos» usa los mismos iconos para cada servicio y añad
 | Fondo | Texto o icono | Ejemplo |
 |---|---|---|
 | Crema o blanco | Marino; naranja oscuro para énfasis o enlaces | Cuerpo de texto, enlaces |
-| Gris texto `#5B6270` | Crema o blanco; azul cielo solo en líneas | Barra superior del backoffice |
 | Marino | Crema o blanco; naranja o amarillo para acentos | Cabeceras, pie, banda de marca |
-| Naranja `#E05A36` | Blanco solo en texto grande (≥ 18,5 px en negrita) o icono; crema en el logo | Logo sobre naranja, iconos de marcador |
+| Naranja `#E05A36` | Blanco solo en texto grande (≥ 18,5 px en negrita) o icono; crema en el logo | Logo sobre naranja, iconos de marcador, barra del backoffice |
 | Naranja oscuro `#C4421F` | Blanco | Botones, chips activos |
 | Amarillo | Marino | Avisos, badges de entorno, etiqueta de especiales |
 | Azul cielo | Marino | Estados «normal», iconos de farmacia |
@@ -114,7 +113,7 @@ Para no confundir dónde estás, cada entorno tiene un favicon y un tema. El log
 | Web de producción | www.zaramapa.es (y su espejo de Netlify) | `prod` | Marino con símbolo naranja (`favicon.svg`) | Marino | Naranja | Naranja oscuro | Marino |
 | Web de pruebas | zgz.techecs.eu (y su espejo) | `dev` | Amarillo con símbolo marino (`favicon-pruebas.svg`) | Marino, con franja y etiqueta «Pruebas» amarillas | Amarillo | Naranja oscuro | Amarillo |
 | Web previa | previa.mapa-zaragoza.pages.dev (con Access) | `dev` | Amarillo, como pruebas | Como pruebas | Amarillo | Naranja oscuro | Amarillo |
-| Backoffice | admin.zaramapa.es | `admin` | Naranja con símbolo crema (`zaramapa-icono-naranja`) | Gris texto | Azul cielo | Marino | Gris texto |
+| Backoffice | admin.zaramapa.es | `admin` | Naranja con símbolo crema (`zaramapa-icono-naranja`) | Naranja, con el logo en crema como el favicon | Marino | Marino | Naranja |
 | Monitor de estado | techecs.github.io/zaramapa-estado | `prod` | Marino (como producción) | Fondo marino en todo el panel | Naranja | No tiene | Marino |
 
 El espejo de pruebas lleva además la etiqueta «Espejo de contingencia · pruebas». La web previa incluye borradores y programados: solo para revisar. El backoffice conserva la etiqueta amarilla «Producción» en la cabecera.
@@ -127,7 +126,8 @@ El espejo de pruebas lleva además la etiqueta «Espejo de contingencia · prueb
 
 | Variable | Para qué |
 |---|---|
-| `--zm-env-barra`, `--zm-env-barra-texto` | Fondo y texto de la barra superior |
+| `--zm-env-barra`, `--zm-env-barra-texto` | Fondo y texto de la barra superior. En `admin`, el texto en crema solo grande (desde 18,5 px en negrita) |
+| `--zm-env-control`, `--zm-env-control-texto` | Botones y etiquetas pequeñas dentro de la barra |
 | `--zm-env-acento` | Línea de la barra y filetes. Nunca texto: el amarillo y el azul cielo no se leen sobre crema |
 | `--zm-env-accion`, `--zm-env-accion-texto` | Botón principal |
 

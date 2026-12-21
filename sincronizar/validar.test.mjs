@@ -48,7 +48,7 @@ test("temas: existen los tres, completos, distintos y solo con tokens", () => {
 test("prod: el aspecto de la web pública no cambia por accidente", () => {
   // Cambiarlo necesita la confirmación de TechECS; entonces se actualiza también esta lista.
   assert.deepEqual(Object.fromEntries(Object.entries(TEMAS.prod).map(([k, v]) => [k, valor(v)])), {
-    "--zm-env-barra": "#1D233D", "--zm-env-barra-texto": "#FCF7F2", "--zm-env-acento": "#E05A36", "--zm-env-accion": "#C4421F", "--zm-env-accion-texto": "#FFFFFF",
+    "--zm-env-barra": "#1D233D", "--zm-env-barra-texto": "#FCF7F2", "--zm-env-control": "#C4421F", "--zm-env-control-texto": "#FFFFFF", "--zm-env-acento": "#E05A36", "--zm-env-accion": "#C4421F", "--zm-env-accion-texto": "#FFFFFF",
   });
   // Las marcas de entorno (franja y etiqueta) son solo de dev
   assert.doesNotMatch(sinComentarios(leer("brand/themes.css")).replace(/\[data-env="dev"\]::(before|after)/g, ""), /::(before|after)/);
@@ -66,8 +66,11 @@ test("infografías y vídeos nuevos: mismos colores y letra que los ya publicado
 
 test("contraste AA (4,5:1) en cada tema y en las combinaciones de la guía", () => {
   const pares = [["marino", "crema"], ["naranja-oscuro", "crema"], ["naranja-oscuro", "blanco"], ["gris-texto", "crema"], ["marino", "amarillo"], ["marino", "cielo"], ["marino", "fondo-bien"], ["marino", "fondo-atencion"], ["marino", "fondo-mal"]].map(([a, b]) => [`${a}/${b}`, color(a), color(b)]);
+  // Sobre naranja la guía (apartado 3) solo admite texto grande, que en AA pide 3:1. Lo pequeño de la barra va en un control.
+  const minimoBarra = t => (valor(t["--zm-env-barra"]) === color("naranja") ? 3 : 4.5);
   for (const [env, t] of Object.entries(TEMAS)) {
-    pares.push([`${env} barra`, valor(t["--zm-env-barra-texto"]), valor(t["--zm-env-barra"])], [`${env} botón`, valor(t["--zm-env-accion-texto"]), valor(t["--zm-env-accion"])]);
+    assert.ok(contraste(valor(t["--zm-env-barra-texto"]), valor(t["--zm-env-barra"])) >= minimoBarra(t), `${env}: texto de la barra`);
+    pares.push([`${env} control`, valor(t["--zm-env-control-texto"]), valor(t["--zm-env-control"])], [`${env} botón`, valor(t["--zm-env-accion-texto"]), valor(t["--zm-env-accion"])]);
     assert.ok(contraste(valor(t["--zm-env-acento"]), valor(t["--zm-env-barra"])) >= 3, `${env}: el acento no se distingue de la barra (3:1)`);
   }
   for (const [n, a, b] of pares) assert.ok(contraste(a, b) >= 4.5, `${n}: ${contraste(a, b).toFixed(2)}`);
