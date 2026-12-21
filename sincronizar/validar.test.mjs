@@ -137,3 +137,9 @@ test("los workflows coinciden con consumidores.json y fijan cada acción a un co
   assert.deepEqual(tabla("sincronizar.yml"), esperado);
   assert.deepEqual(Object.fromEntries(Object.entries(tabla("comprobar.yml")).map(([r, [rama]]) => [r, rama])), Object.fromEntries(Object.entries(CONSUMIDORES).map(([r, c]) => [r, c.rama])));
 });
+
+test("los registros de Actions no enseñan la salida de los repositorios privados", () => {
+  assert.match(leer("sincronizar/probar.mjs"), /oculto \? "ignore" : "inherit"/);
+  assert.match(leer("sincronizar/probar.mjs"), /GITHUB_ACTIONS === "true"/);
+  assert.doesNotMatch(leer(".github/workflows/comprobar.yml") + leer(".github/workflows/sincronizar.yml"), /pull_request_target/);
+});
