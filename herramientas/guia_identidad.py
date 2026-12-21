@@ -207,12 +207,12 @@ txt(58, y5, "Entornos", M.BRICOLAGE_XB, 18, M.MARINO)
 txt(58, y5 + 18, 'Cada entorno se reconoce por su barra, además del favicon. Se activa con <html data-env="prod|dev|admin"> (brand-guide.md, 6).', M.INTER_R, 9.5, M.GRIS)
 ENT = [("prod", "Producción", M.MARINO, M.NARANJA, M.MARINO, M.NARANJA, "#C4421F", "Identidad oficial, sin marcas"),
        ("dev", "Pruebas y web previa", M.MARINO, M.AMARILLO, M.AMARILLO, M.MARINO, "#C4421F", "Franja, etiqueta y línea amarillas"),
-       ("admin", "Backoffice", M.NARANJA, M.MARINO, M.NARANJA, M.CREMA, M.MARINO, "Los colores de su favicon, con marino")]
+       ("admin", "Backoffice", M.NARANJA, M.MARINO, M.NARANJA, M.MARINO, M.MARINO, "Logo en marino: solo en este entorno")]
 for j, (env, nom, barra, linea, f_bg, f_fg, boton, nota) in enumerate(ENT):
     ex, ey = 58 + j * 222, y5 + 34
     o.append(f'<rect x="{ex}" y="{ey}" width="208" height="84" fill="#FFFFFF" stroke="#EADFD3"/><rect x="{ex}" y="{ey}" width="208" height="38" fill="{barra}"/><rect x="{ex}" y="{ey + 38}" width="208" height="3" fill="{linea}"/>'
              f'<rect x="{ex + 10}" y="{ey + 9}" width="20" height="20" rx="4" fill="{f_bg}"/>' + M.silueta(ex + 14.6, ey + 12, 14, f_fg))
-    txt(ex + 37, ey + 24, "ZaraMapa", M.BRICOLAGE_XB, 13, M.CREMA)
+    txt(ex + 37, ey + 24, "ZaraMapa", M.BRICOLAGE_XB, 13, M.MARINO if env == "admin" else M.CREMA)
     if env == "dev":
         o.append(f'<rect x="{ex}" y="{ey}" width="208" height="3" fill="{M.AMARILLO}"/><rect x="{ex + 128}" y="{ey}" width="58" height="14" rx="3" fill="{M.AMARILLO}"/>')
         txt(ex + 157, ey + 10.5, "PRUEBAS", M.INTER_B, 8, M.MARINO, "middle")

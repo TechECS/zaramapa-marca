@@ -64,6 +64,8 @@ V = {
  "favicon.svg": icono(M.MARINO, M.NARANJA, redondeo=.2, ocupa=.7),
  # Entorno de pruebas (zgz.techecs.eu): mismo símbolo sobre amarillo, para no confundirlo con producción (brand/brand-guide.md, «Entornos»)
  "favicon-pruebas.svg": icono(M.AMARILLO, M.MARINO, redondeo=.2, ocupa=.7),
+ # Backoffice (admin.zaramapa.es): marino sobre naranja, combinación solo de ese entorno (brand/brand-guide.md, apartado 6)
+ "favicon-admin.svg": icono(M.NARANJA, M.MARINO, redondeo=.2, ocupa=.7),
 }
 for n, s in V.items():
     (AQUI / n).write_text(s, encoding="utf-8")

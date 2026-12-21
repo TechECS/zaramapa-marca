@@ -50,6 +50,8 @@ test("prod: el aspecto de la web pública no cambia por accidente", () => {
   assert.deepEqual(Object.fromEntries(Object.entries(TEMAS.prod).map(([k, v]) => [k, valor(v)])), {
     "--zm-env-barra": "#1D233D", "--zm-env-barra-texto": "#FCF7F2", "--zm-env-control": "#C4421F", "--zm-env-control-texto": "#FFFFFF", "--zm-env-acento": "#E05A36", "--zm-env-accion": "#C4421F", "--zm-env-accion-texto": "#FFFFFF",
   });
+  // Marino sobre naranja en la barra es una excepción solo de admin (guía, apartado 6)
+  for (const env of ["prod", "dev"]) assert.notEqual(valor(TEMAS[env]["--zm-env-barra"]), "#E05A36", env);
   // Las marcas de entorno (franja y etiqueta) son solo de dev
   assert.doesNotMatch(sinComentarios(leer("brand/themes.css")).replace(/\[data-env="dev"\]::(before|after)/g, ""), /::(before|after)/);
 });

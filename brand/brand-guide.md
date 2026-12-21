@@ -65,7 +65,7 @@ La «Ciudad de los 15 minutos» usa los mismos iconos para cada servicio y añad
 |---|---|---|
 | Crema o blanco | Marino; naranja oscuro para énfasis o enlaces | Cuerpo de texto, enlaces |
 | Marino | Crema o blanco; naranja o amarillo para acentos | Cabeceras, pie, banda de marca |
-| Naranja `#E05A36` | Blanco solo en texto grande (≥ 18,5 px en negrita) o icono; crema en el logo | Logo sobre naranja, iconos de marcador, barra del backoffice |
+| Naranja `#E05A36` | Blanco solo en texto grande (≥ 18,5 px en negrita) o icono; crema en el logo. Marino en el logo **solo en el backoffice** (excepción, apartado 6) | Logo sobre naranja, iconos de marcador |
 | Naranja oscuro `#C4421F` | Blanco | Botones, chips activos |
 | Amarillo | Marino | Avisos, badges de entorno, etiqueta de especiales |
 | Azul cielo | Marino | Estados «normal», iconos de farmacia |
@@ -113,10 +113,12 @@ Para no confundir dónde estás, cada entorno tiene un favicon y un tema. El log
 | Web de producción | www.zaramapa.es (y su espejo de Netlify) | `prod` | Marino con símbolo naranja (`favicon.svg`) | Marino | Naranja | Naranja oscuro | Marino |
 | Web de pruebas | zgz.techecs.eu (y su espejo) | `dev` | Amarillo con símbolo marino (`favicon-pruebas.svg`) | Marino, con franja y etiqueta «Pruebas» amarillas | Amarillo | Naranja oscuro | Amarillo |
 | Web previa | previa.mapa-zaragoza.pages.dev (con Access) | `dev` | Amarillo, como pruebas | Como pruebas | Amarillo | Naranja oscuro | Amarillo |
-| Backoffice | admin.zaramapa.es | `admin` | Naranja con símbolo crema (`zaramapa-icono-naranja`) | Naranja, con el logo en crema como el favicon | Marino | Marino | Naranja |
+| Backoffice | admin.zaramapa.es | `admin` | Naranja con símbolo marino (`favicon-admin.svg`) | Naranja, con el logo en marino como el favicon | Marino | Marino | Naranja |
 | Monitor de estado | techecs.github.io/zaramapa-estado | `prod` | Marino (como producción) | Fondo marino en todo el panel | Naranja | No tiene | Marino |
 
 El espejo de pruebas lleva además la etiqueta «Espejo de contingencia · pruebas». La web previa incluye borradores y programados: solo para revisar. El backoffice conserva la etiqueta amarilla «Producción» en la cabecera.
+
+**Excepción del backoffice** (TechECS, 21-12-2026): el logo en marino sobre naranja se usa solo en `admin`, para ver a simple vista que estás en administración. Contraste 4,2:1: vale para el logo y texto grande, no para texto pequeño. En lo público, el logo sobre naranja sigue en crema (`zaramapa-icono-naranja`).
 
 ### Cómo activar un entorno
 
@@ -126,7 +128,7 @@ El espejo de pruebas lleva además la etiqueta «Espejo de contingencia · prueb
 
 | Variable | Para qué |
 |---|---|
-| `--zm-env-barra`, `--zm-env-barra-texto` | Fondo y texto de la barra superior. En `admin`, el texto en crema solo grande (desde 18,5 px en negrita) |
+| `--zm-env-barra`, `--zm-env-barra-texto` | Fondo y texto de la barra superior. En `admin`, el texto en marino solo grande (desde 18,5 px en negrita) |
 | `--zm-env-control`, `--zm-env-control-texto` | Botones y etiquetas pequeñas dentro de la barra |
 | `--zm-env-acento` | Línea de la barra y filetes. Nunca texto: el amarillo y el azul cielo no se leen sobre crema |
 | `--zm-env-accion`, `--zm-env-accion-texto` | Botón principal |

@@ -23,6 +23,7 @@ export function modulo() {
   return `// GENERADO desde TechECS/zaramapa-marca. No editar aquí: el cambio se hace en ese repositorio y llega solo.
 export const TOKENS_CSS = ${JSON.stringify(minimo("brand/tokens.css"))};
 export const TEMAS_CSS = ${JSON.stringify(minimo("brand/themes.css"))};
+export const FAVICON_ADMIN = ${JSON.stringify(leer("brand/logo/favicon-admin.svg").trim())};
 export const GLIFOS = ${JSON.stringify(iconos().G, null, 2)};
 `;
 }
