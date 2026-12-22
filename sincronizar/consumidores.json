@@ -46,5 +46,24 @@
       "brand/logo/zaramapa-logo-horizontal-blanco.svg": "site/img/logo.svg",
       "sincronizar/copia.test.mjs": "scripts/marca-copia.test.mjs"
     }
+  },
+  "zaramapa-app": {
+    "rama": "develop",
+    "fusionar": true,
+    "comprobar": ["npm ci --ignore-scripts", "npm run recursos", "npm run comprobar"],
+    "archivos": {
+      "brand/tokens.css": "src/marca/tokens.css",
+      "brand/iconos.js": "src/marca/iconos.js",
+      "brand/infografias/fuentes/BricolageGrotesque_48pt-Bold.ttf": "src/marca/fuentes/BricolageGrotesque_48pt-Bold.ttf",
+      "brand/infografias/fuentes/BricolageGrotesque_48pt-ExtraBold.ttf": "src/marca/fuentes/BricolageGrotesque_48pt-ExtraBold.ttf",
+      "brand/infografias/fuentes/Inter_24pt-Regular.ttf": "src/marca/fuentes/Inter_24pt-Regular.ttf",
+      "brand/infografias/fuentes/Inter_24pt-SemiBold.ttf": "src/marca/fuentes/Inter_24pt-SemiBold.ttf",
+      "brand/infografias/fuentes/Inter_24pt-Bold.ttf": "src/marca/fuentes/Inter_24pt-Bold.ttf",
+      "brand/infografias/fuentes/OFL-BricolageGrotesque.txt": "src/marca/fuentes/OFL-BricolageGrotesque.txt",
+      "brand/infografias/fuentes/OFL-Inter.txt": "src/marca/fuentes/OFL-Inter.txt",
+      "brand/logo/zaramapa-logo-horizontal-blanco.svg": "assets/marca/logo-blanco.svg",
+      "brand/logo/zaramapa-simbolo.svg": "assets/marca/simbolo.svg",
+      "sincronizar/copia.test.mjs": "scripts/marca/copia.test.mjs"
+    }
   }
 }

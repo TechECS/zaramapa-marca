@@ -49,6 +49,7 @@ jobs:
         include:
           - { repo: ZaraMapa, rama: develop }
           - { repo: zaramapa-servicios, rama: develop }
+          - { repo: zaramapa-app, rama: develop }
           - { repo: zaramapa-estado, rama: main }
     steps:
       - name: Hay token para leer los demás repositorios
