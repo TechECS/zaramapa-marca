@@ -9,6 +9,7 @@ Complementan la guía visual (`brand/zaramapa-identidad.png`, generada con `herr
 | ZaraMapa | Web, mapa, infografías y vídeos | Tokens, temas, iconos, fuentes, favicons, logos y `marca.py` |
 | zaramapa-servicios | Backoffice (admin.zaramapa.es) y bot de Telegram | Un módulo con tokens, temas y glifos. La página Marca lee la guía de la rama `main` de aquí |
 | zaramapa-estado | Monitor de estado público | Tokens, temas, iconos, logo y favicon |
+| zaramapa-app | App para Android | Tokens, iconos, fuentes, logo y símbolo. Con ellos genera sus colores, los marcadores del mapa y los iconos de la app |
 | zaramapa-voces | Generador de voces en Colab | Nada: **exento** (decisión de TechECS, 21-12-2026). Es una herramienta interna y lo que produce es audio. Su panel de Colab y sus mensajes pueden usar otros colores y emojis. Si algún día genera algo visual que se publique, ese resultado sí sigue estas normas |
 
 ## 1. Principio: reutilizar antes que añadir

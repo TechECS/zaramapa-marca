@@ -35,6 +35,7 @@ jobs:
         include:
           - { repo: ZaraMapa, rama: develop, fusionar: true }
           - { repo: zaramapa-servicios, rama: develop, fusionar: true }
+          - { repo: zaramapa-app, rama: develop, fusionar: true }
           - { repo: zaramapa-estado, rama: main, fusionar: false }
     env:
       REPO: TechECS/${{ matrix.repo }}

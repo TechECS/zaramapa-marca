@@ -24,7 +24,7 @@ PR en este repo → validaciones → main → validaciones otra vez → PR en ca
 ```
 1. **PR.** `comprobar.yml` valida la marca y la prueba en una copia de cada repositorio con sus propios tests. No sube nada.
 2. **Fusión en `main`.** `sincronizar.yml` repite las validaciones. Si algo falla, no se propaga nada.
-3. **Reparto.** Abre un PR en cada repositorio con los archivos que cambian. En ZaraMapa y zaramapa-servicios lo fusiona en `develop` (pruebas). En zaramapa-estado lo deja abierto, porque su `main` ya es producción.
+3. **Reparto.** Abre un PR en cada repositorio con los archivos que cambian. En ZaraMapa, zaramapa-servicios y zaramapa-app lo fusiona en `develop` (pruebas). En zaramapa-estado lo deja abierto, porque su `main` ya es producción.
 4. **Producción.** Nunca es automática: cada repositorio sigue su flujo y necesita la confirmación de TechECS.
 
 Qué se copia y a dónde: `sincronizar/consumidores.json`. Cada repositorio guarda la huella de sus copias en `marca.lock.json`, y su test de marca falla si alguien las edita allí.
@@ -45,10 +45,10 @@ Qué se copia y a dónde: `sincronizar/consumidores.json`. Cada repositorio guar
 
 Las acciones de GitHub van fijadas a un commit, los workflows solo tienen permiso de lectura y el token de sincronización no llega a los scripts que ejecuta un PR.
 
-**Rama protegida:** `main` solo cambia con un PR y con las cuatro validaciones en verde («validar» y una por repositorio), también para quien administra. Sin pushes directos ni forzados. Se repiten después de fusionar y antes de propagar.
+**Rama protegida:** `main` solo cambia con un PR y con las validaciones en verde («validar» y una por repositorio), también para quien administra. Sin pushes directos ni forzados. Se repiten después de fusionar y antes de propagar.
 
 ## Puesta en marcha
-Hace falta un secreto en este repositorio (Settings → Secrets and variables → Actions), `MARCA_SYNC_TOKEN`: un token de grano fino de GitHub con propietario TechECS, solo para `ZaraMapa`, `zaramapa-servicios` y `zaramapa-estado`, con **Contents** y **Pull requests** en lectura y escritura. Caduca como máximo al año: apunta la fecha. Sin él las validaciones de «consumidores» fallan y no se propaga nada.
+Hace falta un secreto en este repositorio (Settings → Secrets and variables → Actions), `MARCA_SYNC_TOKEN`: un token de grano fino de GitHub con propietario TechECS, solo para `ZaraMapa`, `zaramapa-servicios`, `zaramapa-app` y `zaramapa-estado`, con **Contents** y **Pull requests** en lectura y escritura. Caduca como máximo al año: apunta la fecha. Sin él las validaciones de «consumidores» fallan y no se propaga nada.
 
 ## En local
 ```sh
