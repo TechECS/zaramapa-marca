@@ -7,6 +7,7 @@ Para Claude y para cualquier persona que trabaje en el repositorio. Aquí vive l
 2. Commits en Conventional Commits y en español: `tipo(ámbito): descripción`. El título del PR es el del commit principal.
 3. PR contra `main`, fusionado con squash. Fusionar propaga el cambio a los demás repositorios, así que **no se fusiona sin que TechECS (GitHub `aabadmo4`) lo pida o lo confirme**, ni con una validación en rojo.
 4. No se desactiva ni se salta una validación para que pase un cambio. Si la validación está mal, se corrige en su propio PR.
+5. Todos los repositorios de ZaraMapa, también los nuevos, llevan `.github/workflows/borrar-ramas-fusionadas.yml`: al fusionar un PR borra su rama, salvo `main`, `master` y `develop`.
 
 ## Marca
 - Normas: `brand/brand-guide.md`. Reutilizar antes que añadir. Un color nuevo entra primero en la guía (`herramientas/guia_identidad.py` y `brand/tokens.css`) con su función escrita.
