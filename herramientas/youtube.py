@@ -1,7 +1,7 @@
-"""Genera el logo de perfil y el banner del canal de YouTube (SVG + PNG) en brand/youtube/.
+"""Genera el logo de perfil, el banner y la marca de agua del canal de YouTube (SVG + PNG) en brand/youtube/.
 
 Uso (desde la raíz del proyecto):  python herramientas/youtube.py
-Medidas: perfil 800x800 (YouTube lo recorta en círculo); banner 2560x1440, con todo el contenido
+Medidas: perfil 800x800 (YouTube lo recorta en círculo); marca de agua 150x150; banner 2560x1440, con todo el contenido
 dentro de la zona segura central de 1544x422, la única que se ve en todos los dispositivos
 (https://support.google.com/youtube/answer/10456525). En ordenador se ve además la franja a los lados: ahí van los iconos.
 Fondo del banner: calles reales de Zaragoza (youtube-calles.json) y la trama de puntos de la guía.
@@ -49,6 +49,12 @@ def perfil(lado=800, ocupa=.58):
     return svg(lado, lado, f'<rect width="{lado}" height="{lado}" fill="{M.MARINO}"/>'
                + M.silueta((lado - alto * SIL_W) / 2, (lado - alto) / 2, alto))
 
+def marca_agua(lado=150):
+    """Icono marino redondo con fondo transparente: se lee sobre cualquier vídeo."""
+    alto = lado * .62
+    return svg(lado, lado, f'<circle cx="{lado/2:g}" cy="{lado/2:g}" r="{lado/2:g}" fill="{M.MARINO}"/>'
+               + M.silueta(round((lado - alto * SIL_W) / 2, 1), round((lado - alto) / 2, 1), alto))
+
 def banner():
     trazo = lambda n, color, grosor, op: (f'<path d="{CALLES[n]}" fill="none" stroke="{color}" stroke-width="{grosor}" '
                                          f'stroke-opacity="{op}" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -74,7 +80,7 @@ def banner():
                + M.trazado_texto("www.zaramapa.es", x_t + 8, y0 + 296, 44, M.BRICOLAGE_B, M.AMARILLO))
 
 AQUI.mkdir(exist_ok=True)
-for n, s in {"youtube-perfil": perfil(), "youtube-banner": banner()}.items():
+for n, s in {"youtube-perfil": perfil(), "youtube-banner": banner(), "youtube-marca-agua": marca_agua()}.items():
     (AQUI / f"{n}.svg").write_text(s, encoding="utf-8")
     cairosvg.svg2png(bytestring=s.encode(), write_to=str(AQUI / f"{n}.png"))
-print("2 SVG generados")
+print("3 SVG generados")

@@ -10,7 +10,7 @@ La identidad visual de ZaraMapa: guía, colores, temas por entorno, tipografías
 | Temas `prod`, `dev` y `admin` | `brand/themes.css` |
 | Iconos | `brand/iconos.js` (fuente) y `brand/iconos/` (SVG sueltos, generados) |
 | Logo y favicons | `brand/logo/` |
-| Perfil y banner de YouTube | `brand/youtube/` |
+| Perfil, banner y marca de agua de YouTube | `brand/youtube/` |
 | Fuentes web (OFL) | `brand/fonts/` |
 | Identidad de las infografías en Python | `brand/infografias/` |
 | Scripts que generan logo, iconos y guía | `herramientas/` |
