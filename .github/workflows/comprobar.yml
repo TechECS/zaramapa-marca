@@ -36,7 +36,7 @@ jobs:
         # Solo se comparan los SVG: los PNG cambian de bytes con la versión de Cairo aunque se vean igual.
         run: |
           python3 -m venv /tmp/py && /tmp/py/bin/pip install -q -r herramientas/requirements.txt
-          for h in logo iconos guia_identidad; do /tmp/py/bin/python "herramientas/$h.py"; done
+          for h in logo iconos youtube guia_identidad; do /tmp/py/bin/python "herramientas/$h.py"; done
           git diff --exit-code --stat -- '*.svg' || { echo "::error::Regenera con los scripts de herramientas/ y sube el resultado"; exit 1; }
 
   consumidores:

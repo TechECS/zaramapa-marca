@@ -24,6 +24,7 @@ Se cambia la fuente y se regenera; no se editan a mano ni se elige una versión 
 | `brand/zaramapa-identidad.png/.svg` | `python herramientas/guia_identidad.py` |
 | `brand/iconos/*.svg` | `python herramientas/iconos.py` (lee `brand/iconos.js`) |
 | `brand/logo/*` | `python herramientas/logo.py` |
+| `brand/youtube/*` | `python herramientas/youtube.py` (después de `iconos.py`) |
 | `sincronizar/contrato.json` | `node sincronizar/contrato.mjs` |
 
 ## Antes de terminar
