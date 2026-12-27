@@ -10,6 +10,7 @@ La identidad visual de ZaraMapa: guía, colores, temas por entorno, tipografías
 | Temas `prod`, `dev` y `admin` | `brand/themes.css` |
 | Iconos | `brand/iconos.js` (fuente) y `brand/iconos/` (SVG sueltos, generados) |
 | Logo y favicons | `brand/logo/` |
+| Perfil, banner y marca de agua de YouTube | `brand/youtube/` |
 | Fuentes web (OFL) | `brand/fonts/` |
 | Identidad de las infografías en Python | `brand/infografias/` |
 | Scripts que generan logo, iconos y guía | `herramientas/` |
@@ -56,7 +57,7 @@ node --test sincronizar/*.test.mjs                          # validaciones
 node sincronizar/probar.mjs ZaraMapa ../ZaraMapa            # aplica la marca en un clon y pasa sus tests
 node sincronizar/contrato.mjs                               # actualiza el contrato al añadir o quitar algo
 pip install -r herramientas/requirements.txt
-python herramientas/logo.py && python herramientas/iconos.py && python herramientas/guia_identidad.py
+python herramientas/logo.py && python herramientas/iconos.py && python herramientas/youtube.py && python herramientas/guia_identidad.py
 ```
 
 ## Pendiente: decisiones abiertas de la identidad de marca
