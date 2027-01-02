@@ -69,4 +69,4 @@ La guía recoge los colores de apoyo que ya usaban la web, las capas, las infogr
 - **Amarillo oscuro `#D99A3A`:** borde de la capa Inundable T100. Propuesta: retirarlo y usar naranja `#E05A36`.
 - **Además (propuesta):** azul río `#3B7EA1` en lugar del cielo oscuro `#4C9CC0`, y línea `#EADFD3` en lugar de la arena `#F3ECE3`.
 
-Resuelto el 21-12-2026: el verde `#3F9C6D` y el violeta `#6C5B9E` de «Servicios de proximidad» no eran colores de la guía y se han sustituido por colores de la guía e iconos de `iconos.js` (normas, plantilla 2.1).
+Resuelto el 21-12-2026: el verde `#3F9C6D` y el violeta `#6C5B9E` de una capa de servicios no eran colores de la guía y se han sustituido por colores de la guía e iconos de `iconos.js` (normas, plantilla 2.1).

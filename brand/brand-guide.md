@@ -7,7 +7,7 @@ Complementan la guía visual (`brand/zaramapa-identidad.png`, generada con `herr
 | Repositorio | Qué hace | Qué recibe |
 |---|---|---|
 | ZaraMapa | Web, mapa, infografías y vídeos | Tokens, temas, iconos, fuentes, favicons, logos y `marca.py` |
-| zaramapa-servicios | Backoffice (admin.zaramapa.es) y bot de Telegram | Un módulo con tokens, temas y glifos. La página Marca lee la guía de la rama `main` de aquí |
+| zaramapa-servicios | Backoffice y bot de Telegram | Un módulo con tokens, temas y glifos. La página Marca lee la guía de la rama `main` de aquí |
 | zaramapa-estado | Monitor de estado público | Tokens, temas, iconos, logo y favicon |
 | zaramapa-app | App para Android | Tokens, iconos, fuentes, logo y símbolo. Con ellos genera sus colores, los marcadores del mapa y los iconos de la app |
 | zaramapa-voces | Generador de voces en Colab | Nada: **exento** (decisión de TechECS, 21-12-2026). Es una herramienta interna y lo que produce es audio. Su panel de Colab y sus mensajes pueden usar otros colores y emojis. Si algún día genera algo visual que se publique, ese resultado sí sigue estas normas |
@@ -46,7 +46,7 @@ Una capa o un gráfico con varias categorías (tipos de servicio, épocas, estad
 4. Si con todo eso no basta, se agrupan categorías o se separa la capa en dos. **Nunca se añade un color fuera de la guía** (norma 1.3).
 5. Dos categorías que salen juntas en el mapa no llevan tonos de la misma familia que cuesten distinguir (por ejemplo, naranja `#E05A36` y naranja oscuro `#C4421F`).
 
-Ejemplo de referencia, «Servicios de proximidad» (`content/capas/2027-07-servicios-proximidad.js`):
+Ejemplo de referencia, una capa de servicios con siete categorías:
 
 | Categoría | Color | Icono |
 |---|---|---|
@@ -58,7 +58,7 @@ Ejemplo de referencia, «Servicios de proximidad» (`content/capas/2027-07-servi
 | Biblioteca pública | Gris texto `#5B6270` | `book` |
 | Deporte municipal | Cielo oscuro `#4C9CC0` | `sport` |
 
-La «Ciudad de los 15 minutos» usa los mismos iconos para cada servicio y añade `tree` para los parques.
+Otras capas con los mismos servicios usan los mismos iconos; para los parques, `tree`.
 
 ## 3. Combinaciones permitidas (texto sobre fondo)
 
@@ -101,7 +101,7 @@ Los fondos suaves de la guía (`#E4F2F9` bien, `#FDEBCB` atención, `#FADAD0` ma
 - Culto: cada edificio religioso lleva el icono de su religión (iglesia, mezquita, sinagoga o templo). `flag` (Hito) es solo para mojones y puntos de referencia, nunca para iglesias ni conventos.
 
 - El glifo va en blanco sobre naranja y marino, y en marino sobre azul cielo y amarillo (`ZMIcons.fgDe()` lo decide).
-- Iconos «semánticos» (`sem` en `E`): truck, warn, stop, barrier, los de servicios de proximidad, los de patrimonio y culto y snow. En el mapa toman el color que les da la capa (estado, tipo de incidencia o categoría, plantilla 2.1); el de la familia es el de la guía y el de las listas.
+- Iconos «semánticos» (`sem` en `E`): truck, warn, stop, barrier, los de servicios cercanos, los de patrimonio y culto y snow. En el mapa toman el color que les da la capa (estado, tipo de incidencia o categoría, plantilla 2.1); el de la familia es el de la guía y el de las listas.
 - Los iconos de interfaz (bell, info, calendar, bolt, target, phone, play, check, close, arrow, map, layers, image) no tienen familia: van en trazo del color del texto o en marino.
 - Un icono nuevo toma el fondo de su familia. Si no encaja en ninguna, se decide primero aquí.
 - `barrier` se llama **Obra** y es también el icono de obraseincidenciaszaragoza.es.
@@ -115,8 +115,8 @@ Para no confundir dónde estás, cada entorno tiene un favicon y un tema. El log
 |---|---|---|---|---|---|---|---|
 | Web de producción | www.zaramapa.es (y su espejo de Netlify) | `prod` | Marino con símbolo naranja (`favicon.svg`) | Marino | Naranja | Naranja oscuro | Marino |
 | Web de pruebas | zgz.techecs.eu (y su espejo) | `dev` | Amarillo con símbolo marino (`favicon-pruebas.svg`) | Marino, con franja y etiqueta «Pruebas» amarillas | Amarillo | Naranja oscuro | Amarillo |
-| Web previa | previa.mapa-zaragoza.pages.dev (con Access) | `dev` | Amarillo, como pruebas | Como pruebas | Amarillo | Naranja oscuro | Amarillo |
-| Backoffice | admin.zaramapa.es | `admin` | Naranja con símbolo marino (`favicon-admin.svg`) | Naranja, con el logo en marino como el favicon | Marino | Marino | Naranja |
+| Web previa | Interna (con acceso restringido) | `dev` | Amarillo, como pruebas | Como pruebas | Amarillo | Naranja oscuro | Amarillo |
+| Backoffice | Interna (con acceso restringido) | `admin` | Naranja con símbolo marino (`favicon-admin.svg`) | Naranja, con el logo en marino como el favicon | Marino | Marino | Naranja |
 | Monitor de estado | techecs.github.io/zaramapa-estado | `prod` | Marino (como producción) | Fondo marino en todo el panel, logo en blanco | Ninguno: color solo en avisos y fallos | No tiene | Marino |
 
 El espejo de pruebas lleva además la etiqueta «Espejo de contingencia · pruebas». La web previa incluye borradores y programados: solo para revisar. El backoffice conserva la etiqueta amarilla «Producción» en la cabecera.
@@ -147,11 +147,11 @@ Las rutas de esta tabla son del repositorio ZaraMapa salvo `iconos.js`. Ninguno 
 | # | Conflicto | Dónde | Propuesta |
 |---|---|---|---|
 | 1 | Dos naranjas oscuros casi iguales: `#C4421F` y `#B8431F` | web e `iconos.js` / `scripts/infografias/marca.py` | Decisión abierta: apartado 9 |
-| 2 | Verde `#3F9C6D` y violeta `#6C5B9E`, y emojis en las ventanas | Capas «Servicios de proximidad» y «Ciudad de los 15 minutos» | Corregido (diciembre de 2026): no eran colores de la guía. Farmacia pasa a azul cielo y biblioteca a gris texto; los emojis, a iconos de la guía (`health`, `school`, `cart`, `tree`, `sport`). Se retira la excepción «verde y violeta en mapas de más de 5 categorías»: rige la plantilla 2.1. La infografía y el vídeo de julio no usaban esos colores y no cambian |
+| 2 | Verde `#3F9C6D` y violeta `#6C5B9E`, y emojis en las ventanas | Dos capas de servicios | Corregido (diciembre de 2026): no eran colores de la guía. Farmacia pasa a azul cielo y biblioteca a gris texto; los emojis, a iconos de la guía (`health`, `school`, `cart`, `tree`, `sport`). Se retira la excepción «verde y violeta en mapas de más de 5 categorías»: rige la plantilla 2.1. La infografía y el vídeo ya hechos no usaban esos colores y no cambian |
 | 3 | Amarillo oscuro `#D99A3A` | Borde de Inundable T100 | Decisión abierta: apartado 9 |
 | 4 | Grises de Tailwind (`#374151`, `#4B5563`, `#6B7280`) y grises del pie (`#C9D1DA`, `#8D99A6`, `#36424F`) | `public/assets/site.css` | Sustituir por gris texto `#5B6270`, gris `#8A90A0` o crema con transparencia la próxima vez que se toque el CSS. No cambia ninguna pieza publicada |
 | 5 | Fondos suaves fuera de la guía (`#FDEBE4`, `#FDF1EA`) y marrón `#8A5A00` | `site.css` y `public/index.html` | Usar los fondos suaves de la guía (`#FADAD0`, `#FDEBCB`) y marino para el texto |
-| 6 | `#E3D9CA` como primer tramo de la escala de tráfico | `content/capas/2027-03-intensidad-trafico.js` | Debería ser el primero de la secuencial cálida (`#FCE9BC`). La infografía y los vídeos de marzo ya están hechos con él: se deja así y se usa la escala de la guía en las próximas |
+| 6 | `#E3D9CA` como primer tramo de una escala secuencial | Una capa de tramos | Debería ser el primero de la secuencial cálida (`#FCE9BC`). La infografía y los vídeos ya están hechos con él: se deja así y se usa la escala de la guía en las próximas |
 | 7 | Bordes `#C9BFB3` y `#E8DFD3` | `public/index.html` | Usar línea `#EADFD3` |
 | 9 | Iconos con colores que no seguían su familia (cámara en marino, taxi en amarillo, incendio y atropello en naranja oscuro, lugar en naranja, capas de Explorar en marino) | `iconos.js` | Corregido (21-12-2026): un color por familia (apartado 5). Cambia el color de esos marcadores en el mapa; las infografías y los vídeos publicados no se regeneran |
 | 8 | Blanco sobre naranja `#E05A36` en botones y etiquetas pequeñas | backoffice (zaramapa-servicios) | Corregido: el backoffice usa naranja oscuro `#C4421F` para botones y chips con texto blanco |
@@ -181,8 +181,8 @@ Hoy la guía tiene 10 colores de apoyo y tres parejas que casi no se distinguen 
 
 | Cambio | Web y mapa | Capas | Infografías y vídeos | Guía y logo |
 |---|---|---|---|---|
-| Naranjas | Nada (ya usa `#C4421F`) | «Servicios de proximidad» (alimentación), «Arte en la calle» (siglo XXI) y «Murales y Festival Asalto» (festival): al estar junto al naranja, mejor granate `#8E2F12` | `NARANJA_OSCURO` de `infografias/marca.py` y `scripts/tiktok/escena.html`. Las 9 SVG de `public/assets/infografias/` llevan `#B8431F` | Lema del logo vertical sobre claro (`herramientas/logo.py`) |
-| Azules | Borde de Inundable T500 y círculo de «mi ubicación» (`public/assets/mapa/main.js`) | Primer tramo de «Ciudad de los 15 minutos» y deporte en «Servicios de proximidad» | `quince-minutos.py`, `calor.py` y el guion del vídeo de julio | Guía |
+| Naranjas | Nada (ya usa `#C4421F`) | Una categoría en tres capas: al estar junto al naranja, mejor granate `#8E2F12` | `NARANJA_OSCURO` de `infografias/marca.py` y `scripts/tiktok/escena.html`. Las 9 SVG de `public/assets/infografias/` llevan `#B8431F` | Lema del logo vertical sobre claro (`herramientas/logo.py`) |
+| Azules | Borde de Inundable T500 y círculo de «mi ubicación» (`public/assets/mapa/main.js`) | Un tramo o una categoría en dos capas | Dos infografías y el guion de un vídeo | Guía |
 | Beiges | `--chip` de `public/assets/site.css` y `public/index.html` | Ninguna | Ninguna | Guía |
 | Amarillo oscuro | Borde de Inundable T100 | Ninguna | Ninguna | Guía |
 
